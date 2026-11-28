@@ -56,11 +56,13 @@ void zmk_widget_aux_status_layout_refresh(
     default_visibility(&show_codex, &show_trackpad);
   }
 
-  show_codex = show_codex &&
+  layout->show_codex = show_codex &&
                layout->components[ZMK_AUX_STATUS_COMPONENT_CODEX].obj != NULL;
-  show_trackpad =
-      show_trackpad &&
+  layout->show_trackpad = show_trackpad &&
       layout->components[ZMK_AUX_STATUS_COMPONENT_TRACKPAD].obj != NULL;
+  if (layout->manual) return;
+  show_codex = !layout->hidden && layout->show_codex;
+  show_trackpad = !layout->hidden && layout->show_trackpad;
 
   if (show_codex && show_trackpad) {
     set_component_visible(

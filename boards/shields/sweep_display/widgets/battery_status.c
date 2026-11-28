@@ -157,6 +157,18 @@ static void set_battery_symbol(lv_obj_t *label, struct battery_status_state stat
 static void battery_status_update_cb(struct battery_status_state state) {
   struct zmk_widget_battery_status *widget;
   SYS_SLIST_FOR_EACH_CONTAINER(&widgets, widget, node) {
+    widget->preview_usb = 0;
+    for (uint8_t i = 0; i < ARRAY_SIZE(widget->preview_levels); i++) {
+      widget->preview_levels[i] = UINT8_MAX;
+      if (i < BATTERY_STATUS_ITEM_COUNT && state.items[i].valid) {
+        widget->preview_levels[i] = state.items[i].level;
+#if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
+        if (state.items[i].usb_present) {
+          widget->preview_usb |= BIT(i);
+        }
+#endif
+      }
+    }
     set_battery_symbol(widget->obj, state);
   }
 }

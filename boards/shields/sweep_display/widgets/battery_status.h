@@ -12,6 +12,8 @@
 struct zmk_widget_battery_status {
     sys_snode_t node;
     lv_obj_t *obj;
+    uint8_t preview_levels[2];
+    uint8_t preview_usb;
 };
 
 int zmk_widget_battery_status_init(struct zmk_widget_battery_status *widget, lv_obj_t *parent);

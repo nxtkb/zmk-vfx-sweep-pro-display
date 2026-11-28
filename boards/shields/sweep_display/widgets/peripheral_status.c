@@ -73,6 +73,7 @@ static void update_widgets(bool connected, bool force) {
 
   struct zmk_widget_peripheral_status *widget;
   SYS_SLIST_FOR_EACH_CONTAINER(&widgets, widget, node) {
+    widget->preview_connected = connected;
     set_status_symbol(widget->obj, connected);
   }
 }

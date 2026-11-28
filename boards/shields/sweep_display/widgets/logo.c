@@ -16,10 +16,13 @@ static sys_slist_t widgets = SYS_SLIST_STATIC_INIT(&widgets);
 
 LV_FONT_DECLARE(font_18_big_john);
 LV_FONT_DECLARE(font_14_roboto_extra_bold);
+LV_IMG_DECLARE(logo_img);
 
 int zmk_widget_logo_init(struct zmk_widget_logo *widget, lv_obj_t *parent) {
   // 创建主容器，垂直排列
   lv_obj_t *main_container = lv_obj_create(parent);
+  lv_obj_clear_flag(main_container, LV_OBJ_FLAG_SCROLLABLE);
+  lv_obj_set_scrollbar_mode(main_container, LV_SCROLLBAR_MODE_OFF);
   lv_obj_set_layout(main_container, LV_LAYOUT_FLEX);
   lv_obj_set_flex_flow(main_container, LV_FLEX_FLOW_COLUMN);
   lv_obj_set_style_pad_gap(main_container, 4, 0); // 上下间距2像素
@@ -37,6 +40,8 @@ int zmk_widget_logo_init(struct zmk_widget_logo *widget, lv_obj_t *parent) {
 
   // 第一行：水平排列的子容器，放图像和"NXT kb"
   lv_obj_t *row_container = lv_obj_create(main_container);
+  lv_obj_clear_flag(row_container, LV_OBJ_FLAG_SCROLLABLE);
+  lv_obj_set_scrollbar_mode(row_container, LV_SCROLLBAR_MODE_OFF);
   lv_obj_set_layout(row_container, LV_LAYOUT_FLEX);
   lv_obj_set_flex_flow(row_container, LV_FLEX_FLOW_ROW);
   lv_obj_set_style_pad_gap(row_container, 5, 0);
@@ -46,13 +51,14 @@ int zmk_widget_logo_init(struct zmk_widget_logo *widget, lv_obj_t *parent) {
 
   // 创建图片对象并添加到 row_container
   lv_obj_t *image = lv_image_create(row_container);
+  widget->image = image;
   // 设置图片的圆角
   lv_obj_set_style_radius(image, 5, 0);
-  LV_IMG_DECLARE(logo_img);
   lv_image_set_src(image, &logo_img);
 
   // 创建文本标签，显示 "NXT kb"
   lv_obj_t *label = lv_label_create(row_container);
+  widget->wordmark = label;
   lv_label_set_text(label, "NXTkb");
   lv_obj_set_style_text_align(label, LV_TEXT_ALIGN_LEFT, 0);
   lv_obj_set_style_text_font(label, &font_18_big_john, LV_PART_MAIN);
@@ -79,4 +85,14 @@ int zmk_widget_logo_init(struct zmk_widget_logo *widget, lv_obj_t *parent) {
 
 lv_obj_t *zmk_widget_logo_obj(struct zmk_widget_logo *widget) {
   return widget->obj;
+}
+
+void zmk_widget_logo_set_custom(struct zmk_widget_logo *widget, const lv_image_dsc_t *image) {
+  lv_image_set_src(widget->image, image ? image : &logo_img);
+  lv_obj_invalidate(widget->image);
+  if (image) {
+    lv_obj_add_flag(widget->wordmark, LV_OBJ_FLAG_HIDDEN);
+  } else {
+    lv_obj_clear_flag(widget->wordmark, LV_OBJ_FLAG_HIDDEN);
+  }
 }

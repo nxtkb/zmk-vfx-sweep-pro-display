@@ -24,6 +24,29 @@ config ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
     imply CUSTOM_WIDGET_PERIPHERAL_STATUS
     imply CUSTOM_WIDGET_INDICATORS_STATUS
 
+config SWEEP_DISPLAY_PROFILE
+    bool "Runtime display profile over Bluetooth"
+    default y
+    depends on ZMK_DISPLAY && ZMK_DISPLAY_STATUS_SCREEN_CUSTOM && ZMK_STUDIO && BT && SETTINGS
+    depends on !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
+
+config SWEEP_DISPLAY_THEME_PREVIEW
+    bool "Render display themes for Bluetooth preview"
+    default y
+    depends on SWEEP_DISPLAY_PROFILE && LV_COLOR_DEPTH_1 && !LV_Z_FLUSH_THREAD
+    depends on ZMK_DISPLAY_WORK_QUEUE_DEDICATED
+    select LV_USE_SNAPSHOT
+
+config SWEEP_DISPLAY_DECORATION_COUNT
+    int "Maximum custom display components per theme"
+    default 6
+    range 1 8
+    depends on SWEEP_DISPLAY_PROFILE
+    help
+      Limits the number of text and bitmap components in one active theme.
+      Each component reserves space for its image in RAM. The display service
+      reports this limit to clients.
+
 config CUSTOM_WIDGET_BATTERY_STATUS
     bool "Sweep Pro custom battery status widget"
     select LV_USE_LABEL

@@ -4,6 +4,14 @@ This ZMK module provides the e-ink status screen used by NXTKB Sweep Pro. It
 contains the display shield, standard keyboard status widgets, optional Cirque
 trackpad status, and optional Codex Agent status.
 
+## Runtime themes
+
+With Studio enabled on the display controller, the module can validate, render,
+and apply a theme over Bluetooth. The client keeps its theme library and the
+keyboard saves the active configuration. See the
+[display theme protocol](docs/display-theme-protocol.md) for the wire format,
+memory limits, and porting requirements.
+
 ## Split USB power reporting
 
 The battery widget can show a USB power indicator for each half. Reporting the

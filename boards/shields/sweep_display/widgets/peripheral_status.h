@@ -12,6 +12,7 @@
 struct zmk_widget_peripheral_status {
     sys_snode_t node;
     lv_obj_t *obj;
+    bool preview_connected;
 };
 
 int zmk_widget_peripheral_status_init(struct zmk_widget_peripheral_status *widget,

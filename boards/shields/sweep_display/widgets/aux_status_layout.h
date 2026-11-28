@@ -16,6 +16,10 @@ struct zmk_aux_status_component {
 
 struct zmk_widget_aux_status_layout {
   struct zmk_aux_status_component components[ZMK_AUX_STATUS_COMPONENT_COUNT];
+  bool hidden;
+  bool manual;
+  bool show_codex;
+  bool show_trackpad;
 };
 
 int zmk_widget_aux_status_layout_init(
